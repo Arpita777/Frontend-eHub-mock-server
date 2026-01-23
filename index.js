@@ -44,10 +44,10 @@ const rules = auth.rewriter({
 server.use(middlewares);
 server.use(rules);
 server.use(auth);
-server.use("/api", router);
+server.use(router); // ✅ NO /api prefix
 
 /* -------------------- */
-/* START SERVER (Render-safe) */
+/* START SERVER */
 /* -------------------- */
 const PORT = process.env.PORT || 8000;
 server.listen(PORT, () => {
